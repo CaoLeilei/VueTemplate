@@ -1,2 +1,64 @@
 # VueTemplate
-这是一个基于Vite和Vue3搭建的一个前端前端项目
+
+这是一个基于 Vite 和 Vue 3 搭建的前端项目模板，已集成状态管理、路由管理和接口请求等基础能力。
+
+## 已集成能力
+
+- Vite 8 + Vue 3
+- Vue Router 5：页面路由、404 页面、滚动行为与页面标题
+- Pinia 4：全局状态管理示例，包含主题状态和计数器状态
+- Axios：请求/响应拦截器、统一错误处理、接口模块示例
+- 路径别名：`@` 指向 `src`
+- 响应式示例页面
+
+## 快速开始
+
+```bash
+npm install
+npm run dev
+```
+
+浏览器访问 `http://localhost:5173`。
+
+生产构建：
+
+```bash
+npm run build
+npm run preview
+```
+
+## 环境变量
+
+复制 `.env.example` 为 `.env.local`，按需修改接口基础地址：
+
+```bash
+cp .env.example .env.local
+```
+
+```env
+VITE_API_BASE_URL=https://jsonplaceholder.typicode.com
+```
+
+## 目录结构
+
+```text
+src/
+├── api/          # 接口模块
+├── router/       # 路由配置
+├── stores/       # Pinia 状态模块
+├── utils/        # 工具函数，如 Axios 封装
+├── views/        # 页面组件
+├── App.vue       # 根组件
+├── main.js       # 应用入口
+└── style.css     # 全局样式
+```
+
+## 接口请求示例
+
+```js
+import { fetchPosts } from '@/api/demo'
+
+const posts = await fetchPosts({ _limit: 3 })
+```
+
+请求封装位于 `src/utils/request.js`，可在其中统一处理 token、错误码和响应数据格式。

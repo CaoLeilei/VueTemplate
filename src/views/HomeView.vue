@@ -1,6 +1,20 @@
 <script setup>
 import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import {
+  AlertCircle,
+  BookOpen,
+  Database,
+  Inbox,
+  LoaderCircle,
+  Minus,
+  Network,
+  Play,
+  Plus,
+  RotateCcw,
+  Route,
+  Zap
+} from '@lucide/vue'
 import { fetchPosts } from '@/api/demo'
 import { useCounterStore } from '@/stores/counter'
 
@@ -33,31 +47,33 @@ async function loadPosts() {
       这是一个可直接使用的 Vue 3 项目模板，已经配置好构建工具、路由、状态管理和接口请求，让你专注于业务开发。
     </p>
     <div class="hero-actions">
-      <RouterLink class="btn" to="/about">查看项目说明</RouterLink>
+      <RouterLink class="btn" to="/about"><BookOpen :size="17" />查看项目说明</RouterLink>
       <button class="btn btn-secondary" type="button" :disabled="loading" @click="loadPosts">
-        {{ loading ? '请求中...' : '测试接口请求' }}
+        <LoaderCircle v-if="loading" :size="17" class="spin" />
+        <Play v-else :size="17" />
+        <span>{{ loading ? '请求中...' : '测试接口请求' }}</span>
       </button>
     </div>
   </section>
 
   <section class="feature-grid">
     <article class="feature-card">
-      <span class="feature-icon">V</span>
+      <span class="feature-icon"><Zap :size="18" /></span>
       <h3>Vite 8</h3>
       <p>快速启动、热更新与开箱即用的生产构建。</p>
     </article>
     <article class="feature-card">
-      <span class="feature-icon">R</span>
+      <span class="feature-icon"><Route :size="18" /></span>
       <h3>Vue Router 5</h3>
       <p>页面导航、404 兜底与滚动行为配置。</p>
     </article>
     <article class="feature-card">
-      <span class="feature-icon">P</span>
+      <span class="feature-icon"><Database :size="18" /></span>
       <h3>Pinia 4</h3>
       <p>简洁的全局状态管理，支持组合式写法。</p>
     </article>
     <article class="feature-card">
-      <span class="feature-icon">A</span>
+      <span class="feature-icon"><Network :size="18" /></span>
       <h3>Axios</h3>
       <p>统一请求封装、拦截器与错误处理。</p>
     </article>
@@ -70,9 +86,9 @@ async function loadPosts() {
       <div class="counter">
         <div class="counter-value">{{ counter.count }}</div>
         <div class="counter-actions">
-          <button type="button" @click="counter.decrement">减少</button>
-          <button type="button" @click="counter.increment">增加</button>
-          <button type="button" @click="counter.reset">重置</button>
+          <button type="button" @click="counter.decrement"><Minus :size="15" />减少</button>
+          <button type="button" @click="counter.increment"><Plus :size="15" />增加</button>
+          <button type="button" @click="counter.reset"><RotateCcw :size="15" />重置</button>
         </div>
       </div>
       <p class="counter-result">计算结果：{{ counter.doubled }}</p>
@@ -81,7 +97,7 @@ async function loadPosts() {
     <article class="panel">
       <h2>接口请求示例</h2>
       <p class="panel-description">点击按钮调用示例接口，体验已封装的 Axios 请求流程。</p>
-      <div v-if="error" class="status error">{{ error }}</div>
+      <div v-if="error" class="status error"><AlertCircle :size="16" />{{ error }}</div>
       <ul v-else-if="posts.length" class="post-list">
         <li v-for="post in posts" :key="post.id" class="post-item">
           <strong>#{{ post.id }} {{ post.title }}</strong>
@@ -89,7 +105,9 @@ async function loadPosts() {
         </li>
       </ul>
       <div v-else class="status">
-        {{ loading ? '正在请求数据...' : loaded ? '暂无数据' : '点击上方按钮请求示例数据' }}
+        <LoaderCircle v-if="loading" :size="16" class="spin" />
+        <Inbox v-else :size="16" />
+        <span>{{ loading ? '正在请求数据...' : loaded ? '暂无数据' : '点击上方按钮请求示例数据' }}</span>
       </div>
     </article>
   </section>

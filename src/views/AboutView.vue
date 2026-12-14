@@ -1,10 +1,11 @@
 <script setup>
 import { RouterLink } from 'vue-router'
+import { ArrowLeft, BookOpen } from '@lucide/vue'
 </script>
 
 <template>
   <section class="content-page">
-    <p class="eyebrow">Project Guide</p>
+    <p class="eyebrow"><BookOpen :size="14" />Project Guide</p>
     <h1 class="section-title">关于这个模板</h1>
     <p>
       本模板提供一套常见的前端工程基础能力，包括应用入口、页面路由、全局状态、接口请求和全局样式。你可以基于此快速扩展业务页面。
@@ -63,7 +64,7 @@ import { RouterLink } from 'vue-router'
 └── style.css     # 全局样式</code></pre>
 
     <div class="hero-actions">
-      <RouterLink class="btn" to="/">返回首页</RouterLink>
+      <RouterLink class="btn" to="/"><ArrowLeft :size="17" />返回首页</RouterLink>
     </div>
   </section>
 </template>

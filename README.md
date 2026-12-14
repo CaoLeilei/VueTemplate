@@ -8,6 +8,7 @@
 - Vue Router 5：页面路由、404 页面、滚动行为与页面标题
 - Pinia 4：全局状态管理示例，包含主题状态和计数器状态
 - Axios：请求/响应拦截器、统一错误处理、接口模块示例
+- @lucide/vue：图标库，已在导航、按钮和功能卡片中示例使用
 - 路径别名：`@` 指向 `src`
 - 响应式示例页面
 
@@ -62,3 +63,17 @@ const posts = await fetchPosts({ _limit: 3 })
 ```
 
 请求封装位于 `src/utils/request.js`，可在其中统一处理 token、错误码和响应数据格式。
+
+## 图标使用
+
+`@lucide/vue` 已安装。官方推荐从 `@lucide/vue` 按图标名称具名导入，并直接作为 Vue 组件使用，无需全局注册；构建时会自动 tree-shaking，仅打包实际使用的图标。
+
+```vue
+<script setup>
+import { House } from '@lucide/vue'
+</script>
+
+<template>
+  <House :size="18" />
+</template>
+```

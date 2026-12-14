@@ -9,6 +9,7 @@
 - Pinia 4：全局状态管理示例，包含主题状态和计数器状态
 - Axios：请求/响应拦截器、统一错误处理、接口模块示例
 - @lucide/vue：图标库，已在导航、按钮和功能卡片中示例使用
+- Element Plus 2：UI 组件库，支持明暗模式与运行时主题配置
 - 路径别名：`@` 指向 `src`
 - 响应式示例页面
 
@@ -47,7 +48,7 @@ src/
 ├── api/          # 接口模块
 ├── router/       # 路由配置
 ├── stores/       # Pinia 状态模块
-├── utils/        # 工具函数，如 Axios 封装
+├── utils/        # 工具函数，如 Axios 封装与主题变量处理
 ├── views/        # 页面组件
 ├── App.vue       # 根组件
 ├── main.js       # 应用入口
@@ -77,3 +78,16 @@ import { House } from '@lucide/vue'
   <House :size="18" />
 </template>
 ```
+
+## 界面主题配置
+
+项目已集成 Element Plus，并在 `src/main.js` 中全局注册、引入中文语言包和暗色主题样式。
+
+顶部右侧提供两个入口：
+
+- 月亮/太阳按钮：快速切换浅色与深色模式
+- 设置按钮：打开界面设置抽屉，调整主题色、卡片圆角、字号和组件尺寸
+
+配置由 `src/stores/app.js` 统一管理，并持久化到 `localStorage`。主题色会自动生成 Element Plus 所需的浅色/深色梯度变量，实现逻辑位于 `src/utils/theme.js`。卡片圆角仅作用于项目自身的卡片与面板，Element Plus 组件圆角保持官方默认的 `4px`。
+
+如需修改默认主题色或预设色板，编辑 `src/utils/theme.js` 中的 `DEFAULT_UI_THEME` 与 `THEME_PRESETS`。

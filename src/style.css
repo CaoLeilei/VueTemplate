@@ -13,8 +13,13 @@
   --border: rgba(148, 163, 184, 0.26);
   --text: #172033;
   --muted: #667085;
-  --primary: #4f46e5;
-  --primary-strong: #4338ca;
+  --app-primary: #4f46e5;
+  --app-primary-strong: #4338ca;
+  --app-radius: 12px;
+  --primary: var(--app-primary);
+  --primary-strong: var(--app-primary-strong);
+  --el-color-primary: var(--app-primary);
+  --el-font-size-base: 14px;
   --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
 }
 
@@ -92,7 +97,7 @@ button {
   height: 34px;
   place-items: center;
   border-radius: 10px;
-  background: linear-gradient(135deg, #6366f1, #22d3ee);
+  background: linear-gradient(135deg, var(--app-primary), #22d3ee);
   box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
   color: #ffffff;
   font-size: 16px;
@@ -102,6 +107,16 @@ button {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.settings-button {
+  flex-shrink: 0;
 }
 
 .nav-link {
@@ -508,6 +523,56 @@ button {
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 13px;
+}
+
+.setting-row {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 12px;
+}
+
+.color-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.color-swatch {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--border);
+  cursor: pointer;
+}
+
+.color-swatch.active {
+  border-color: var(--surface-solid);
+  box-shadow: 0 0 0 2px var(--app-primary);
+}
+
+.drawer-tip {
+  margin-top: 4px;
+}
+
+.drawer-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.element-panel {
+  margin-top: 20px;
+}
+
+.element-demo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 @media (max-width: 900px) {

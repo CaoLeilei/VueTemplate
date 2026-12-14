@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import { ElMessage } from 'element-plus'
 import {
   AlertCircle,
   BookOpen,
@@ -23,6 +24,7 @@ const posts = ref([])
 const loading = ref(false)
 const error = ref('')
 const loaded = ref(false)
+const demoInput = ref('')
 
 async function loadPosts() {
   loading.value = true
@@ -35,6 +37,14 @@ async function loadPosts() {
     error.value = err.message || '加载失败'
   } finally {
     loading.value = false
+  }
+}
+
+function showDemoMessage() {
+  if (demoInput.value) {
+    ElMessage.success(`已提交：${demoInput.value}`)
+  } else {
+    ElMessage.info('请输入内容后提交')
   }
 }
 </script>
@@ -111,4 +121,20 @@ async function loadPosts() {
       </div>
     </article>
   </section>
+
+  <article class="panel element-panel">
+    <h2>Element Plus 组件示例</h2>
+    <p class="panel-description">下方组件会实时应用顶部设置中的主题色、圆角、字号和组件尺寸。</p>
+    <div class="element-demo">
+      <el-input v-model="demoInput" placeholder="请输入内容" clearable style="max-width: 260px" />
+      <el-button type="primary" @click="showDemoMessage">提交</el-button>
+      <el-tag type="success" effect="dark">组件可用</el-tag>
+    </div>
+    <el-alert
+      type="info"
+      :closable="false"
+      show-icon
+      title="点击顶部右侧的设置按钮，可切换明暗模式并调整 UI 主题。"
+    />
+  </article>
 </template>

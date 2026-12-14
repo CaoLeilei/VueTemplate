@@ -1,7 +1,9 @@
 import { computed, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
+import { applyUiTheme, DEFAULT_UI_THEME, normalizeHexColor } from '@/utils/theme'
 
 const THEME_KEY = 'vue-template-theme'
+const UI_THEME_KEY = 'vue-template-ui-theme'
 const TOKEN_KEY = 'vue-template-token'
 
 function readStorage(key, fallback = '') {
@@ -9,9 +11,28 @@ function readStorage(key, fallback = '') {
   return window.localStorage.getItem(key) || fallback
 }
 
+function writeStorage(key, value) {
+  if (typeof window === 'undefined') return
+  window.localStorage.setItem(key, value)
+}
+
+function readJsonStorage(key, fallback) {
+  const raw = readStorage(key, '')
+  if (!raw) return { ...fallback }
+
+  try {
+    const parsed = JSON.parse(raw)
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { ...fallback }
+    return { ...fallback, ...parsed }
+  } catch {
+    return { ...fallback }
+  }
+}
+
 export const useAppStore = defineStore('app', () => {
   const theme = ref(readStorage(THEME_KEY, 'light'))
   const token = ref(readStorage(TOKEN_KEY))
+  const uiTheme = ref(readJsonStorage(UI_THEME_KEY, DEFAULT_UI_THEME))
   const isDark = computed(() => theme.value === 'dark')
 
   watch(
@@ -19,16 +40,42 @@ export const useAppStore = defineStore('app', () => {
     (value) => {
       if (typeof document !== 'undefined') {
         document.documentElement.dataset.theme = value
+        document.documentElement.classList.toggle('dark', value === 'dark')
       }
-      if (typeof window !== 'undefined') {
-        window.localStorage.setItem(THEME_KEY, value)
-      }
+      writeStorage(THEME_KEY, value)
     },
     { immediate: true }
   )
 
+  watch(
+    uiTheme,
+    (value) => {
+      applyUiTheme(value)
+      writeStorage(UI_THEME_KEY, JSON.stringify(value))
+    },
+    { deep: true, immediate: true }
+  )
+
+  function setTheme(value) {
+    theme.value = value === 'dark' ? 'dark' : 'light'
+  }
+
   function toggleTheme() {
-    theme.value = isDark.value ? 'light' : 'dark'
+    setTheme(isDark.value ? 'light' : 'dark')
+  }
+
+  function setUiTheme(patch) {
+    uiTheme.value = {
+      ...uiTheme.value,
+      ...patch,
+      primaryColor: patch.primaryColor
+        ? normalizeHexColor(patch.primaryColor)
+        : uiTheme.value.primaryColor
+    }
+  }
+
+  function resetUiTheme() {
+    uiTheme.value = { ...DEFAULT_UI_THEME }
   }
 
   function setToken(value) {
@@ -49,8 +96,12 @@ export const useAppStore = defineStore('app', () => {
   return {
     theme,
     token,
+    uiTheme,
     isDark,
+    setTheme,
     toggleTheme,
+    setUiTheme,
+    resetUiTheme,
     setToken,
     clearToken
   }

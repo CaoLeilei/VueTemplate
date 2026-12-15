@@ -5,6 +5,7 @@
 ## 已集成能力
 
 - Vite 8 + Vue 3
+- Less 4：全局样式使用 Less 编写，Vite 原生支持编译
 - Vue Router 5：页面路由、404 页面、滚动行为与页面标题
 - Pinia 4：全局状态管理示例，包含主题状态和计数器状态
 - Axios：请求/响应拦截器、统一错误处理、接口模块示例
@@ -52,7 +53,7 @@ src/
 ├── views/        # 页面组件
 ├── App.vue       # 根组件
 ├── main.js       # 应用入口
-└── style.css     # 全局样式
+└── style.less    # 全局样式
 ```
 
 ## 接口请求示例
@@ -91,3 +92,15 @@ import { House } from '@lucide/vue'
 配置由 `src/stores/app.js` 统一管理，并持久化到 `localStorage`。主题色会自动生成 Element Plus 所需的浅色/深色梯度变量，实现逻辑位于 `src/utils/theme.js`。卡片圆角仅作用于项目自身的卡片与面板，Element Plus 组件圆角保持官方默认的 `4px`。
 
 如需修改默认主题色或预设色板，编辑 `src/utils/theme.js` 中的 `DEFAULT_UI_THEME` 与 `THEME_PRESETS`。
+
+## 样式开发
+
+全局样式入口为 `src/style.less`，可以直接使用 Less 变量、嵌套和混入。组件内如需使用 Less，添加 `lang="less"` 即可：
+
+```vue
+<style lang="less" scoped>
+.card {
+  color: var(--text);
+}
+</style>
+```

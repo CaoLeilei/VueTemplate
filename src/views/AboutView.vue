@@ -61,7 +61,7 @@ import { ArrowLeft, BookOpen } from '@lucide/vue'
 ├── views/        # 页面组件
 ├── App.vue       # 根组件
 ├── main.js       # 应用入口
-└── style.css     # 全局样式</code></pre>
+└── style.less    # 全局样式</code></pre>
 
     <div class="hero-actions">
       <RouterLink class="btn" to="/"><ArrowLeft :size="17" />返回首页</RouterLink>

@@ -21,6 +21,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.1.1",
+    "less": "^4.9.1",
     "vite": "^8.4.2"
   }
 }

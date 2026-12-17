@@ -11,6 +11,15 @@ function readStorage(key, fallback = '') {
   return window.localStorage.getItem(key) || fallback
 }
 
+function readSessionStorage(key, fallback = '') {
+  if (typeof window === 'undefined') return fallback
+  return window.sessionStorage.getItem(key) || fallback
+}
+
+function readToken() {
+  return readStorage(TOKEN_KEY) || readSessionStorage(TOKEN_KEY)
+}
+
 function writeStorage(key, value) {
   if (typeof window === 'undefined') return
   window.localStorage.setItem(key, value)
@@ -31,7 +40,7 @@ function readJsonStorage(key, fallback) {
 
 export const useAppStore = defineStore('app', () => {
   const theme = ref(readStorage(THEME_KEY, 'light'))
-  const token = ref(readStorage(TOKEN_KEY))
+  const token = ref(readToken())
   const uiTheme = ref(readJsonStorage(UI_THEME_KEY, DEFAULT_UI_THEME))
   const isDark = computed(() => theme.value === 'dark')
 
@@ -78,14 +87,20 @@ export const useAppStore = defineStore('app', () => {
     uiTheme.value = { ...DEFAULT_UI_THEME }
   }
 
-  function setToken(value) {
+  function setToken(value, remember = true) {
     token.value = value
     if (typeof window === 'undefined') return
 
-    if (value) {
+    if (value && remember) {
       window.localStorage.setItem(TOKEN_KEY, value)
     } else {
       window.localStorage.removeItem(TOKEN_KEY)
+    }
+
+    if (value && !remember) {
+      window.sessionStorage.setItem(TOKEN_KEY, value)
+    } else {
+      window.sessionStorage.removeItem(TOKEN_KEY)
     }
   }
 

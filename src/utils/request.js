@@ -10,7 +10,7 @@ const request = axios.create({
 request.interceptors.request.use(
   (config) => {
     if (typeof window !== 'undefined') {
-      const token = window.localStorage.getItem(TOKEN_KEY)
+      const token = window.localStorage.getItem(TOKEN_KEY) || window.sessionStorage.getItem(TOKEN_KEY)
       if (token) {
         config.headers.Authorization = `Bearer ${token}`
       }

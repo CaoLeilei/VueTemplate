@@ -46,11 +46,11 @@ VITE_API_BASE_URL=https://jsonplaceholder.typicode.com
 
 ```text
 src/
-├── api/          # 接口模块
+├── api/          # 接口模块，如示例接口与登录接口
 ├── router/       # 路由配置
 ├── stores/       # Pinia 状态模块
 ├── utils/        # 工具函数，如 Axios 封装与主题变量处理
-├── views/        # 页面组件
+├── views/        # 页面组件，包含首页、关于、登录与 404
 ├── App.vue       # 根组件
 ├── main.js       # 应用入口
 └── style.less    # 全局样式
@@ -104,3 +104,11 @@ import { House } from '@lucide/vue'
 }
 </style>
 ```
+
+## 登录页面
+
+访问 `/login` 可打开登录页面。页面已接入表单校验、记住登录状态、演示账号与登录成功跳转。
+
+演示账号：`admin` / `123456`
+
+登录逻辑位于 `src/api/auth.js`，当前为本地模拟实现；接入真实后端时，将其替换为接口请求即可。

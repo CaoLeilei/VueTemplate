@@ -54,14 +54,18 @@ import { ArrowLeft, BookOpen } from '@lucide/vue'
     </div>
 
     <pre class="code-block"><code>src/
-├── api/          # 接口模块
-├── router/       # 路由配置
-├── stores/       # Pinia 状态模块
-├── utils/        # Axios 封装
-├── views/        # 页面组件
-├── App.vue       # 根组件
-├── main.js       # 应用入口
-└── style.less    # 全局样式</code></pre>
+├── api/              # 接口模块
+├── components/
+│   └── layouts/      # 前台与后台布局组件
+├── router/           # 路由配置
+├── stores/           # Pinia 状态模块
+├── utils/            # 工具函数
+├── views/
+│   ├── admin/        # 后台控制台
+│   └── system/       # 系统管理模块
+├── App.vue           # 根组件
+├── main.js           # 应用入口
+└── style.less        # 全局样式</code></pre>
 
     <div class="hero-actions">
       <RouterLink class="btn" to="/"><ArrowLeft :size="17" />返回首页</RouterLink>

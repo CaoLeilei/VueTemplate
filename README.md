@@ -46,14 +46,19 @@ VITE_API_BASE_URL=https://jsonplaceholder.typicode.com
 
 ```text
 src/
-├── api/          # 接口模块，如示例接口与登录接口
-├── router/       # 路由配置
-├── stores/       # Pinia 状态模块
-├── utils/        # 工具函数，如 Axios 封装与主题变量处理
-├── views/        # 页面组件，包含首页、关于、登录与 404
-├── App.vue       # 根组件
-├── main.js       # 应用入口
-└── style.less    # 全局样式
+├── api/              # 接口模块，如示例接口、登录接口与系统管理接口
+├── components/
+│   └── layouts/      # 前台与后台布局组件
+├── router/           # 路由配置
+├── stores/           # Pinia 状态模块
+├── utils/            # 工具函数，如 Axios 封装与主题变量处理
+├── views/
+│   ├── admin/        # 后台控制台页面
+│   ├── system/       # 系统管理模块页面
+│   └── 首页、关于、登录与 404
+├── App.vue           # 根组件
+├── main.js           # 应用入口
+└── style.less        # 全局样式
 ```
 
 ## 接口请求示例
@@ -112,3 +117,26 @@ import { House } from '@lucide/vue'
 演示账号：`admin` / `123456`
 
 登录逻辑位于 `src/api/auth.js`，当前为本地模拟实现；接入真实后端时，将其替换为接口请求即可。
+
+## 管理后台
+
+访问 `/admin` 可进入管理后台。未登录时会自动跳转到 `/login?redirect=...`，登录后可返回原页面。
+
+布局组件位于 `src/components/layouts/`：
+
+- `SiteLayout.vue`：前台站点布局
+- `AdminLayout.vue`：后台整体布局
+- `AdminSidebar.vue`：侧边栏菜单
+- `AdminHeader.vue`：顶部栏、面包屑、用户菜单
+- `AdminBreadcrumb.vue`：路由面包屑
+- `ThemeSettingsDrawer.vue`：明暗模式与主题配置抽屉
+
+系统管理模块：
+
+- `/admin/system/settings`：系统设置
+- `/admin/system/users`：用户管理
+- `/admin/system/roles`：角色管理与权限分配
+- `/admin/system/menus`：菜单管理
+- `/admin/system/logs`：操作日志
+
+页面数据由 `src/api/system.js` 提供本地模拟实现，后续可直接替换为真实接口。

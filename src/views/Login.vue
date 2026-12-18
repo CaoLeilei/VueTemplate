@@ -32,7 +32,7 @@ const redirectPath = computed(() => {
   const target = route.query.redirect
   return typeof target === 'string' && target.startsWith('/') && !target.startsWith('//')
     ? target
-    : '/'
+    : '/admin/dashboard'
 })
 
 async function handleSubmit() {
